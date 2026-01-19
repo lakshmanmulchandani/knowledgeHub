@@ -52,9 +52,10 @@ class Config:
         return True
 
 
-# Validate configuration on import
+# Validate configuration on import (but allow app to start without it)
 if __name__ != "__main__":
     try:
         Config.validate()
     except ValueError as e:
-        print(f"Configuration warning: {e}")
+        import sys
+        print(f"⚠️ Configuration warning: {e}", file=sys.stderr)

@@ -6,9 +6,17 @@ import streamlit as st
 import streamlit.components.v1 as components
 import os
 import secrets
+from config import Config
+
+# Validate configuration early and show error if needed
+try:
+    Config.validate()
+except ValueError as e:
+    st.error(f"🚨 Configuration Error: {e}")
+    st.stop()
+
 from src.qa_chain import QAChain
 from src.vector_store import VectorStore
-from config import Config
 from src.auth_db import init_db, register_user, authenticate_user, create_session, get_user_by_session
 
 
